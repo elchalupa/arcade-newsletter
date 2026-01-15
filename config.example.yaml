@@ -1,0 +1,70 @@
+# Arcade Newsletter Configuration
+# Copy this file to config.yaml and fill in your values
+
+newsletter:
+  title: "Arcade Monthly"
+  author: "Your Name"
+  frequency: monthly  # monthly, weekly, on-demand
+
+# Tools to track for changelog updates
+tools:
+  - name: Streamer.bot
+    repo: Streamerbot/Streamer.bot
+    type: github
+    enabled: true
+
+  - name: OBS Studio
+    repo: obsproject/obs-studio
+    type: github
+    enabled: true
+
+  - name: Firebot
+    repo: crowbartools/Firebot
+    type: github
+    enabled: true
+
+  - name: arcade-tts
+    repo: elchalupa/arcade-tts
+    type: github
+    enabled: true
+
+  - name: Chatterbox
+    repo: resemble-ai/chatterbox
+    type: github
+    enabled: true
+
+  # Add more tools as needed:
+  # - name: Tool Name
+  #   repo: owner/repo
+  #   type: github
+  #   enabled: true
+
+# Twitch integration
+twitch:
+  channel: your_twitch_username
+  # client_id and client_secret should be in .env file
+  include_schedule: true
+  include_recent_games: true
+  games_lookback_days: 30
+
+# Publishing targets
+publishers:
+  discord:
+    enabled: true
+    # webhook_url should be in .env file
+    format: embed  # embed or plain
+
+  substack:
+    enabled: true
+    publication: your-substack-name
+    save_as_draft: true  # true = save draft, false = publish immediately
+
+  website:
+    enabled: false
+    output_dir: ./output
+    format: markdown  # markdown or html
+
+# Template settings
+template:
+  file: templates/newsletter.md
+  date_format: "%B %d, %Y"  # January 15, 2025
